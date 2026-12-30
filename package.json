@@ -1,0 +1,20 @@
+{
+  "name": "text-summarizer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Summarizes text with the Claude API",
+  "main": "server.js",
+  "author": "Daksh Jain",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "express-rate-limit": "^8.0.0"
+  }
+}

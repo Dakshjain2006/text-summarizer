@@ -1,6 +1,5 @@
 // ── Config ──
-const API_URL  = 'https://api.anthropic.com/v1/messages';
-const MODEL    = 'claude-sonnet-4-20250514';
+const API_URL  = '/api/summarize';
 const LEN_MAP  = {
   brief:    '2-3 sentences',
   balanced: 'one concise paragraph',
@@ -62,19 +61,15 @@ async function summarize() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: MODEL,
-        max_tokens: 1000,
-        messages: [{
-          role: 'user',
-          content: `Summarize the following text in ${LEN_MAP[selectedLen]}. Be clear, accurate, and capture the main points. Output ONLY the summary, no preamble.\n\n${text}`,
-        }],
+        prompt: `Summarize the following text in ${LEN_MAP[selectedLen]}. Be clear, accurate, and capture the main points. Output ONLY the summary, no preamble.\n\n${text}`,
       }),
     });
 
     const data    = await res.json();
     if (data.error) throw new Error(data.error.message || 'API error');
 
-    const summary = data.content?.[0]?.text || 'Could not generate summary.';
+    const summary = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim();
+    if (!summary) throw new Error('No summary was returned. Try again.');
     out.className = 'output-body';
     out.textContent = summary;
 
