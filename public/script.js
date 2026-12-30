@@ -68,7 +68,7 @@ async function summarize() {
     const data    = await res.json();
     if (data.error) throw new Error(data.error.message || 'API error');
 
-    const summary = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim();
+    const summary = (data.text || '').trim();
     if (!summary) throw new Error('No summary was returned. Try again.');
     out.className = 'output-body';
     out.textContent = summary;

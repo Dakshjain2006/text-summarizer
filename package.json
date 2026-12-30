@@ -2,7 +2,7 @@
   "name": "text-summarizer",
   "version": "1.0.0",
   "private": true,
-  "description": "Summarizes text with the Claude API",
+  "description": "Summarizes text with Groq",
   "main": "server.js",
   "author": "Daksh Jain",
   "scripts": {
