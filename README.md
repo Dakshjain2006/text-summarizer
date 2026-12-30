@@ -1,25 +1,37 @@
 # ✦ AI Text Summarizer
 
-An AI-powered text summarization tool using Anthropic Claude API.
+Summarizes any text with the Anthropic Claude API.
 
-## 🚀 Live Demo
-[Dakshjain2006.github.io/text-summarizer](https://Dakshjain2006.github.io/text-summarizer)
-
-## ✨ Features
-- 3 summary lengths: Brief · Balanced · Detailed
-- Word count analytics with reduction percentage
+## Features
+- 3 summary lengths: Brief, Balanced and Detailed
+- Word counts for the original and the summary
 - One-click copy to clipboard
-- Clean split-panel UI (input | output)
 
-## 🛠 Tech Stack
-HTML5 · CSS3 · Vanilla JavaScript · Anthropic Claude API · NLP
+## Run it
 
-## 📁 Structure
+You need [Node.js](https://nodejs.org/) 20 or newer and an [Anthropic API key](https://console.anthropic.com/).
+
+```bash
+npm install
+cp .env.example .env      # then add your API key to .env
+npm start                 # http://localhost:3000
+```
+
+The API key stays on the server. It is never sent to the browser.
+
+## Tech stack
+Node.js · Express · HTML5 · CSS3 · JavaScript · Anthropic Claude API
+
+## Structure
 ```
 text-summarizer/
-├── index.html    ← Layout & markup
-├── style.css     ← Warm minimal styles
-├── script.js     ← API call & UI logic
-└── README.md
+├── public/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js     ← UI logic
+├── server.js         ← calls the Claude API
+└── package.json
+```
+
 ---
 Built by **Daksh Jain** · B.Tech CSAI, NSUT
